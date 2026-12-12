@@ -8,6 +8,12 @@
 & .\scripts\ejecutar-javascript.ps1 -Archivo 'C:\ruta\entrada.js'
 ```
 
+También puedes usar el operador `.` y rutas absolutas desde otra carpeta de PowerShell.
+
+```powershell
+. 'C:\dev\projects\proyecto\scripts\ejecutar-javascript.ps1' -Archivo 'C:\dev\projects\proyecto\archivo.js'
+```
+
 El cargador inicia Edge con el perfil de depuración `%LOCALAPPDATA%\EdgeDebug` cuando el puerto `9222` no está disponible. Si encuentra una pestaña compatible en ese perfil, la reutiliza. Si no encuentra ninguna, abre `urlInicial` de `edge-cdp.json`. Antes de evaluar el código, espera hasta 30 segundos a que el documento seleccionado termine de cargar y permanezca estable. Esa espera comprueba el estado del navegador. Cada aplicación decide cuándo están listos sus propios datos.
 
 Para ejecutar el `archivoPrincipal` de `edge-cdp.json`, usa el mismo comando con `-Principal`. Es el modo que usa **Ctrl+Mayús+B**.

@@ -21,14 +21,14 @@ Ejecuta JavaScript local en una pestaña de Microsoft Edge desde PowerShell. Pue
 
 1. Abre PowerShell en la raíz del repositorio y añade el JavaScript de tu proyecto en la ruta que prefieras.
 2. En [edge-cdp.json](edge-cdp.json), define `urlInicial` con la dirección web o la ruta relativa del HTML que quieres abrir. Define `archivoPrincipal` con la ruta del JavaScript que usarán `-Principal` y **Ctrl+Mayús+B**.
-3. En [.vscode/launch.json](.vscode/launch.json), completa `urlFilter` con un patrón que coincida con la URL inicial y las pestañas donde quieras ejecutar código. PowerShell y el depurador comparten ese filtro.
+3. En el mismo archivo, define `filtroPestana` con un patrón que coincida con la URL inicial y las pestañas donde quieras ejecutar código. PowerShell y el puente de depuración aplican ese filtro.
 4. Si vas a ejecutar módulos, instala esbuild con el comando siguiente o sigue la [instalación manual](docs/integracion-edge-cdp/esbuild.md#instalación-manual).
 
    ```powershell
    & .\scripts\Instalar-Esbuild.ps1
    ```
 
-Los campos `urlInicial`, `archivoPrincipal` y `urlFilter` están vacíos en la plantilla. Consulta la [referencia de configuración](docs/integracion-edge-cdp/configuracion.md) para ajustar las entradas de módulos, la clave de ejecución y los niveles de registro.
+Los campos `urlInicial`, `archivoPrincipal` y `filtroPestana` están vacíos en la plantilla. Consulta la [referencia de configuración](docs/integracion-edge-cdp/configuracion.md) para ajustar las entradas de módulos, la clave de ejecución y los niveles de registro.
 
 ## Ejecutar y depurar
 
@@ -53,8 +53,8 @@ Antes de conectar el depurador a otra pestaña, detén la ejecución si sigue ac
 | Ruta | Contenido |
 | --- | --- |
 | [`scripts/`](scripts/) | Inicio de Edge, ejecución, parada, comunicación CDP e instalación de esbuild. |
-| [`edge-cdp.json`](edge-cdp.json) | URL inicial, punto de entrada y opciones de la integración. |
-| [`.vscode/`](.vscode/) | Configuración del depurador, filtro de pestañas y tareas de VS Code. |
+| [`edge-cdp.json`](edge-cdp.json) | URL inicial, filtro de pestañas, punto de entrada y opciones de la integración. |
+| [`.vscode/`](.vscode/) | Configuración de conexión del depurador y tareas de VS Code. |
 | [`proyecto.code-workspace`](proyecto.code-workspace) | Archivo opcional para abrir el repositorio como espacio de trabajo. |
 | [`esbuild-version.txt`](esbuild-version.txt) | Versión de esbuild que se instala en `.tools/`. |
 | [`docs/integracion-edge-cdp/`](docs/integracion-edge-cdp/) | Guías detalladas de la integración. |

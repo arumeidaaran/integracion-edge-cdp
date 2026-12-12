@@ -2,11 +2,23 @@
 
 Para cada cambio en este proyecto, comprueba los seis casos de integración. Indica cuáles ejecutaste, sus resultados y cualquier bloqueo. Si falla un caso, diagnostícalo y repítelo. Si corriges un fallo de la integración, vuelve a ejecutar los seis casos.
 
+## Reglas del proyecto y configuración de las pruebas
+
+- Antes de probar, consulta `AGENTS.md`, `README.md` y las guías aplicables. Identifica la configuración efectiva en `edge-cdp.json`, `.vscode/launch.json`, `.vscode/tasks.json`, `.vscode/settings.json`, `proyecto.code-workspace` y `esbuild-version.txt`.
+- Ejecuta cada caso por el flujo documentado que corresponda, desde PowerShell o desde VS Code. Respeta los destinos, el filtro, los puntos de entrada, el modo de módulos, los niveles de consola, los puertos y las versiones configuradas. Aplica también las reglas del proyecto para preparar, ejecutar, depurar, detener y cerrar cada sesión.
+- Conserva los ajustes del proyecto durante la prueba. Si la plantilla aún tiene datos de aplicación vacíos, complétalos solo en una copia temporal y conserva los ajustes de integración. Si una condición configurada impide ejecutar un caso, informa qué no se pudo verificar y repite el caso cuando puedas probarlo en las condiciones previstas.
+
 ## Datos de prueba
 
 - Usa un JavaScript de la aplicación o prepara una copia temporal de la plantilla fuera del repositorio con un archivo de prueba. Para verificar la parada, usa un módulo que permanezca activo el tiempo suficiente y permita observar su ejecución y su cancelación. Instala esbuild para esa copia si hace falta.
-- Configura una URL objetivo y una URL secundaria compatibles con el mismo `urlFilter` de `.vscode/launch.json`. Si preparas tus propios datos de prueba, usa dos pestañas de una página local con distintas URL y un módulo que marque el estado de la página. Las pestañas fuera del filtro pueden permanecer abiertas.
+- Configura una URL objetivo y una URL secundaria compatibles con `filtroPestana` de `edge-cdp.json`. Si preparas tus propios datos de prueba, usa dos pestañas del destino de prueba con distintas URL y un módulo que marque el estado de la página. Deja abierta una pestaña fuera del filtro y comprueba en el caso de dos pestañas con depuración que esa pestaña queda fuera del selector de F5.
 - Al terminar, elimina únicamente los archivos y directorios temporales que hayas creado para la prueba.
+
+## Protocolo y transporte de la prueba
+
+- Para verificar un destino HTTPS, prueba con `https://` y comprueba en la página la URL efectiva, `location.protocol` e `isSecureContext`. Si hay una redirección a HTTP o un error de certificado, informa el bloqueo. Conserva la configuración TLS del navegador.
+- Las consultas a `http://127.0.0.1:9222` y el WebSocket de `inspectUri` en `9223` corresponden al CDP local. Conserva ese transporte tal como lo configura la integración, también al depurar una página HTTPS.
+- Conserva `vscode-edge-devtools.useHttps` en `.vscode/settings.json`. La extensión Edge DevTools usa ese ajuste para consultar su lista de destinos remotos. Los seis casos usan el depurador integrado de VS Code. Si verificas la extensión, ejecútala en el perfil de prueba con ese ajuste y registra su resultado por separado.
 
 ## Arranque de la ventana de prueba de VS Code
 

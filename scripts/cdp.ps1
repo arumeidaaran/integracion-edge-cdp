@@ -3,15 +3,9 @@ $script:IdSolicitudCDP = 0
 function Get-CdpConfiguration {
     $Proyecto = Split-Path -Parent $PSScriptRoot
     $RutaAjustes = Join-Path $Proyecto 'edge-cdp.json'
-    $RutaDepuracion = Join-Path $Proyecto '.vscode/launch.json'
     $Ajustes = Get-Content -LiteralPath $RutaAjustes -Raw -Encoding UTF8 | ConvertFrom-Json
-    $Depuracion = Get-Content -LiteralPath $RutaDepuracion -Raw -Encoding UTF8 | ConvertFrom-Json
-    $Conexiones = @($Depuracion.configurations | Where-Object {
-        $_.type -eq 'msedge' -and $_.request -eq 'attach' -and
-        $_.preLaunchTask -eq 'Edge: preparar conexion CDP'
-    })
-    if ($Conexiones.Count -ne 1 -or !$Conexiones[0].urlFilter) {
-        throw "Define un urlFilter en la configuracion de conexion CDP de $RutaDepuracion."
+    if ($Ajustes.filtroPestana -isnot [string] -or [string]::IsNullOrWhiteSpace($Ajustes.filtroPestana)) {
+        throw "Define filtroPestana en $RutaAjustes."
     }
 
     if (!$Ajustes.urlInicial) {
@@ -29,14 +23,14 @@ function Get-CdpConfiguration {
 
     $Configuracion = @{
         UrlInicial = $UrlInicial
-        FiltroPestana = $Conexiones[0].urlFilter
+        FiltroPestana = $Ajustes.filtroPestana
         ArchivoPrincipal = $Ajustes.archivoPrincipal
         EntradasModulo = $Ajustes.entradasModulo
         ClaveEjecucion = $Ajustes.claveEjecucion
         NivelesConsola = $Ajustes.nivelesConsola
     }
     if ($Configuracion.UrlInicial -notlike $Configuracion.FiltroPestana) {
-        throw "La URL inicial debe coincidir con urlFilter en $RutaDepuracion."
+        throw "La URL inicial debe coincidir con filtroPestana en $RutaAjustes."
     }
     if ($Configuracion.ClaveEjecucion -notmatch '^[a-zA-Z0-9._-]+$') {
         throw 'claveEjecucion debe usar letras, numeros, puntos, guiones o guiones bajos.'
