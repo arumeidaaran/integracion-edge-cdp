@@ -1,0 +1,24 @@
+# Windows
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Variables de entorno y credenciales
+.env
+.env.*
+!.env.example
+.pgpass
+pgpass.conf
+
+# PostgreSQL: copias de seguridad locales
+*.dump
+*.backup
+
+# Registros y archivos temporales
+*.log
+*.tmp
+*.bak
+
+# Personal
+temp/
+.tools/
