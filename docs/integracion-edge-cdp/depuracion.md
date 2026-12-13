@@ -14,19 +14,21 @@ Para iniciar otra sesión, termina primero la ejecución con el [comando de para
 ## Filtrar los registros en VS Code
 
 1. Abre `edge-cdp.json` y busca `nivelesConsola`.
-2. Elige qué quieres ver en la **Consola de depuración**.
+2. Elige los niveles que quieres ver en la terminal que ejecuta el archivo y en la **Consola de depuración**.
 
    | Qué quieres ver | Cómo dejar la opción |
    | --- | --- |
    | Advertencias y errores en la misma sesión | Usa `["warning", "error"]`. |
    | Información, advertencias y errores en la misma sesión | Usa `["info", "warning", "error"]`. |
-   | Ocultar todos los niveles de registro | Deja la opción con una lista vacía, `[]`. |
+   | Ocultar los mensajes sujetos al filtro | Deja la opción con una lista vacía, `[]`. |
    | Mostrar todos los niveles | Elimina la opción `nivelesConsola` de `edge-cdp.json`. |
 
    Puedes combinar `verbose` (por ejemplo, `console.debug`), `info` (`console.log` y `console.info`), `warning` (`console.warn`) y `error` (`console.error`).
 
-3. Guarda el archivo. Si ya estás depurando, desconecta la sesión y vuelve a pulsar **F5**. El puente lee la lista cuando se inicia la conexión.
+3. Guarda el archivo. El cargador lee la lista al iniciar cada ejecución. Para aplicar un cambio a una sesión de depuración activa, desconecta la sesión y vuelve a pulsar **F5**.
 
-El puente CDP revisa el nivel de cada mensaje de Edge antes de reenviarlo a VS Code. Con una lista configurada, pasa los mensajes cuyo nivel figure en ella, tanto los de la página como los de tus scripts. Las excepciones de JavaScript y los mensajes propios del depurador pueden aparecer incluso con la lista vacía. Edge DevTools conserva sus propios filtros, y este ajuste se aplica solo a la conexión de depuración de VS Code.
+El puente CDP aplica `nivelesConsola` a los mensajes de la página y de tus scripts que reenvía a la **Consola de depuración**. Los eventos de control de consola, las excepciones de JavaScript y los mensajes del depurador pueden aparecer incluso con la lista vacía. Edge DevTools conserva sus propios filtros.
+
+La terminal que ejecuta el archivo aplica la misma lista a los mensajes del código que lanza. Esta salida funciona sin una sesión **F5**. [Ver los mensajes en la terminal](ejecucion.md#ver-los-mensajes-en-la-terminal).
 
 En **Edge → DevTools → Fuentes → Área de trabajo** puedes añadir la carpeta del repositorio para ver sus archivos locales. El área de trabajo y los archivos cargados en el contexto de la página cumplen funciones distintas.

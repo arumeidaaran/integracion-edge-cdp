@@ -1,6 +1,6 @@
 # Integración de JavaScript con Edge y VS Code mediante CDP
 
-Ejecuta JavaScript local en una pestaña de Microsoft Edge desde PowerShell. Puedes cargar scripts clásicos y módulos, depurar los archivos originales con VS Code y detener una ejecución desde otra terminal. El puente usa Chrome DevTools Protocol (CDP) y se conecta al depurador integrado de JavaScript de VS Code.
+Ejecuta JavaScript local en una pestaña de Microsoft Edge desde PowerShell. Puedes cargar scripts clásicos y módulos, ver sus mensajes en tiempo real, depurar los archivos originales con VS Code y detener una ejecución desde otra terminal. La integración usa Chrome DevTools Protocol (CDP) y el depurador integrado de JavaScript de VS Code.
 
 ## Índice
 
@@ -13,9 +13,9 @@ Ejecuta JavaScript local en una pestaña de Microsoft Edge desde PowerShell. Pue
 ## Requisitos
 
 - Windows con Windows PowerShell y Microsoft Edge.
-- Visual Studio Code para usar **F5** y **Ctrl+Mayús+B**.
+- Visual Studio Code para usar **F5** y las tareas de ejecución, incluida **Ctrl+Mayús+B**.
 - esbuild para empaquetar módulos. Los scripts clásicos se ejecutan directamente. La instalación de esbuild requiere conexión a Internet y funciona sin Node.js ni npm.
-- Puerto local `9222` para Edge y puerto local `9223` para el puente de depuración.
+- Puerto local `9222` para la conexión CDP con Edge. El puente de depuración de VS Code usa el puerto local `9223`.
 
 ## Configurar la plantilla
 
@@ -32,19 +32,23 @@ Los campos `urlInicial`, `archivoPrincipal` y `filtroPestana` están vacíos en 
 
 ## Ejecutar y depurar
 
-Para ejecutar el archivo configurado, abre PowerShell en la raíz y usa `-Principal`. Si quieres ejecutar otro archivo, usa `-Archivo` con su ruta. Edge abre el destino inicial en el perfil de depuración cuando no encuentra una pestaña compatible.
+Para ejecutar el archivo configurado, abre PowerShell en la raíz y usa `-Principal`. Para ejecutar otro archivo, usa `-Archivo` con su ruta. El cargador reutiliza una pestaña compatible en Edge o abre el destino inicial configurado.
 
 ```powershell
 & .\scripts\ejecutar-javascript.ps1 -Principal
 ```
 
+Los mensajes del JavaScript ejecutado aparecen en la terminal que lanzó el comando, incluso con **F5** desactivado. `nivelesConsola` selecciona los niveles que se muestran y `-Verbose` permite ver los pasos de arranque de Edge y los comandos CDP. [Ver los mensajes en la terminal](docs/integracion-edge-cdp/ejecucion.md#ver-los-mensajes-en-la-terminal).
+
 Para depurar, abre la raíz con `code .` o abre [proyecto.code-workspace](proyecto.code-workspace). Pon un breakpoint en una línea ejecutable del JavaScript original, pulsa **F5** y luego **Ctrl+Mayús+B**. Si hay varias pestañas compatibles, elige una en F5 y ejecuta desde PowerShell con el mismo ID mediante `-IdPestana`. Consulta [cómo elegir una pestaña](docs/integracion-edge-cdp/ejecucion.md#elegir-una-pestaña).
 
-Para detener un módulo activo, ejecuta el comando de parada desde otra terminal de PowerShell en la raíz. Añade el mismo `-IdPestana` si lo usaste al iniciar.
+Para detener un módulo activo o pausado en un breakpoint, ejecuta el comando de parada desde otra terminal de PowerShell en la raíz. Añade el mismo `-IdPestana` si lo usaste al iniciar.
 
 ```powershell
 & .\scripts\detener-javascript.ps1
 ```
+
+La conexión y cada solicitud CDP de parada tienen un plazo propio de 15 segundos. Si se agota un plazo, el error identifica la operación pendiente. [Detener una ejecución](docs/integracion-edge-cdp/parada.md).
 
 Antes de conectar el depurador a otra pestaña, detén la ejecución si sigue activa, espera a que termine el proceso que la inició y desconecta la sesión anterior con **Mayús+F5**. La [guía de verificación](docs/integracion-edge-cdp/verificacion.md) detalla los seis casos y el cierre del puente.
 

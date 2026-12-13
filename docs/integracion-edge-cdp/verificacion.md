@@ -7,7 +7,7 @@ Comprueba la ejecución con una y con dos pestañas, con y sin VS Code conectado
 ## Preparar los datos de prueba
 
 1. [Configura los destinos](configuracion.md) y usa un JavaScript de tu proyecto o prepara una copia temporal de la plantilla fuera del repositorio. Para probar la parada, elige un módulo que permanezca activo el tiempo suficiente.
-2. Abre la pestaña objetivo en el perfil de depuración de Edge. Para los casos con dos pestañas, abre otra URL compatible con `filtroPestana` de `edge-cdp.json` y comprueba que puedes distinguir ambos destinos.
+2. Abre la pestaña objetivo en la ventana de Edge que usa CDP. Para los casos con dos pestañas, abre otra URL compatible con `filtroPestana` de `edge-cdp.json` y comprueba que puedes distinguir ambos destinos.
 3. Ejecuta con `-Principal` si configuraste el archivo principal o indica el archivo con `-Archivo`. Para seleccionar explícitamente el destino, añade el ID según la [guía de ejecución](ejecucion.md#elegir-una-pestaña). En los casos con depuración, pon un breakpoint en una línea ejecutable del archivo original y comprueba que Edge se detiene allí.
 
 ## Preparar cada sesión
@@ -29,4 +29,4 @@ Puedes consultar el registro del puente en Windows con `netsh http show services
 | Detener sin depuración | Desde otra terminal, cancela una ejecución activa y comprueba que el proceso de inicio termina sin recargar la página. |
 | Detener con depuración | Pausa en un breakpoint y usa el comando de parada. Comprueba que Edge termina esa ejecución y que el proceso de inicio sale. |
 
-Si estás comprobando el filtro de registros, elige dos niveles, reinicia la sesión y verifica que aparecen ambos. Repite con la lista vacía y comprueba que los mensajes de esos niveles quedan ocultos. Consulta [Filtrar los registros en VS Code](depuracion.md#filtrar-los-registros-en-vs-code).
+Para comprobar el filtro de registros, usa dos niveles y verifica que ambos aparecen en la terminal. Conecta **F5** y comprueba la salida de la **Consola de depuración**. Repite con la lista vacía y verifica que los mensajes sujetos al filtro quedan ocultos al iniciar una nueva ejecución y volver a conectar **F5**. [Filtrar los registros en VS Code](depuracion.md#filtrar-los-registros-en-vs-code).
